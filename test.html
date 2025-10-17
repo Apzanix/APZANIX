@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apzanix | IT Solutions</title>
+ <link rel="stylesheet" href="main.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background: #fff;
+            color: #000;
+            min-height: 200vh;
+            transition: overflow 0.3s ease;
+            
+        }
+
+        body.no-scroll {
+            overflow: hidden;
+        }
+/* ===== CUSTOM FOLLOWING CURSOR ===== */
+.cursor-dot,
+.cursor-outline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  mix-blend-mode: difference; /* ensures visibility on all backgrounds */
+  z-index: 9999;
+}
+
+/* Inner Dot */
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  transform: translate(-50%, -50%);
+}
+
+/* Outer Circle */
+.cursor-outline {
+  width: 35px;
+  height: 35px;
+  border: 2px solid #fff;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease;
+}
+
+/* Hover effect on clickable elements */
+.cursor-dot.active {
+  transform: translate(-50%, -50%) scale(1.5);
+}
+.cursor-outline.active {
+  width: 50px;
+  height: 50px;
+}
+/* Hide custom cursor on smaller screens */
+@media (max-width: 900px) {
+  .cursor-dot,
+  .cursor-outline {
+    display: none;
+  }
+
+  /* Ensure default system cursor reappears */
+  body {
+    cursor: auto !important;
+  }
+}
+
+
+
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 60px;
+            transition: all 0.5s ease;
+            z-index: 90;
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: #000;
+        }
+
+        /* LOGO */
+        .logo {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s ease, opacity 0.4s ease;
+        }
+
+        .logo img {
+            height: 203px;
+            /* increased from 50px to 65px */
+            width: auto;
+            transition: opacity 0.4s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.08);
+        }
+
+
+        .logo img.light-logo {
+            display: block;
+        }
+
+        .logo img.dark-logo {
+            display: none;
+        }
+
+        .navbar.scrolled .logo img.light-logo {
+            display: none;
+        }
+
+        .navbar.scrolled .logo img.dark-logo {
+            display: block;
+        }
+
+        /* HIDE LOGO + BUTTON WHEN MENU OPEN */
+        body.menu-open .logo,
+        body.menu-open .lets-talk {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* LET'S TALK BUTTON */
+        .lets-talk {
+            position: fixed;
+            top: 23px;
+            right: 160px;
+            /* increased from 110px to 160px for better spacing */
+            padding: 10px 22px;
+            background: transparent;
+            border: 2px solid #000;
+            color: #000;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            z-index: 150;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(5px);
+        }
+
+
+        .lets-talk:hover {
+            background: #000;
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        /* When navbar scrolled */
+        .navbar.scrolled~.lets-talk {
+            border-color: #fff;
+            color: #fff;
+        }
+
+        .navbar.scrolled~.lets-talk:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        /* HAMBURGER ICON */
+        .menu-toggle {
+            position: fixed;
+            top: 25px;
+            right: 60px;
+            width: 40px;
+            height: 30px;
+            cursor: pointer;
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 100%;
+            height: 4px;
+            background: #000;
+            border-radius: 5px;
+            transition: all 0.4s ease;
+        }
+
+        /* Hamburger turns white when navbar scrolled */
+        .navbar.scrolled~.menu-toggle span {
+            background: #fff;
+        }
+
+        /* Active (close button) */
+        .menu-toggle.active span {
+            background: #fff;
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: translateY(11px) rotate(45deg);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: translateY(-11px) rotate(-45deg);
+        }
+
+        /* MENU BACKGROUND */
+        .menu-bg {
+            position: fixed;
+            top: 35px;
+            right: 35px;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, #000 0%, #111 100%);
+            border-radius: 50%;
+            transform: translate(50%, -50%);
+            transition: width 0.8s ease, height 0.8s ease;
+            z-index: 5;
+        }
+
+        .menu-bg.active {
+            width: 250vmax;
+            height: 250vmax;
+        }
+
+        /* NAV MENU */
+        .nav-menu {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+            z-index: 10;
+            padding: 0 10vw;
+            color: #fff;
+        }
+
+        .nav-menu.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* LEFT LINKS */
+        .nav-left {
+            text-align: left;
+        }
+
+        .nav-left ul {
+            list-style: none;
+        }
+
+        .nav-left ul li {
+            margin: 25px 0;
+        }
+
+        .nav-left ul li a {
+            position: relative;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            color: #fff;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 2px;
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeUp 0.6s forwards;
+            transition: all 0.4s ease;
+            overflow: hidden;
+            text-decoration: none;
+        }
+
+        .nav-menu.show .nav-left ul li:nth-child(1) a {
+            animation-delay: 0.4s;
+        }
+
+        .nav-menu.show .nav-left ul li:nth-child(2) a {
+            animation-delay: 0.6s;
+        }
+
+        .nav-menu.show .nav-left ul li:nth-child(3) a {
+            animation-delay: 0.8s;
+        }
+
+        .nav-menu.show .nav-left ul li:nth-child(4) a {
+            animation-delay: 1s;
+        }
+
+        .nav-left ul li a::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: #fff;
+            z-index: -1;
+            transition: width 0.4s ease;
+        }
+
+        .nav-left ul li a:hover::before {
+            width: 100%;
+        }
+
+        .nav-left ul li a:hover {
+            color: #000;
+        }
+
+        /* RIGHT INFO */
+        .nav-right {
+            text-align: right;
+            color: #fff;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s forwards;
+            animation-delay: 0.2s;
+        }
+
+        .nav-right h1 {
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #fff, #ccc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .nav-right p {
+            font-size: 1.2rem;
+        }
+
+        .contact-info {
+            margin-top: 30px;
+            font-size: 1.3rem;
+        }
+
+        .contact-info p {
+            margin: 5px 0;
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+            color: #fff;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .lets-talk {
+                display: none;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+                padding: 0 5vw;
+            }
+
+            .nav-left {
+                order: 2;
+            }
+
+            .nav-right {
+                order: 1;
+                margin-bottom: 40px;
+                text-align: center;
+            }
+
+            .nav-right h1 {
+                font-size: 3rem;
+            }
+
+            .nav-right p {
+                font-size: 1rem;
+            }
+
+            .contact-info {
+                font-size: 1.1rem;
+                margin-top: 20px;
+            }
+
+            .nav-left ul li a {
+                font-size: 2rem;
+            }
+
+            .logo {
+                position: absolute;
+                left: 5px;
+            }
+        }
+
+        /* FOOTER */
+.footer {
+  background: #000;
+  color: #fff;
+  padding: 60px 8% 20px;
+  position: relative;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Footer Layout */
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 1300px;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.footer-section {
+  flex: 1;
+  min-width: 220px;
+}
+
+.footer-left img {
+  width: 120px;
+  transition: transform 0.3s ease;
+  margin-bottom: 15px;
+}
+
+.footer-left img:hover {
+  transform: scale(1.05);
+}
+
+.footer-left p {
+  color: #ccc;
+  font-size: 0.95rem;
+  margin-bottom: 15px;
+}
+
+.socials a {
+  color: #aaa;
+  margin-right: 12px;
+  font-size: 1.2rem;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.socials a:hover {
+  color: #fff;
+  transform: scale(1.1);
+}
+.footer-logo {
+  display: block;
+  margin-bottom: 10px;
+  position: relative;
+  top: -10px;      
+  left: -10px;     
+}
+
+/* Add slight spacing consistency for new Projects section */
+.footer-section {
+  flex: 1;
+  min-width: 220px;
+  margin-bottom: 10px;
+}
+
+.footer-section h3 {
+  margin-bottom: 15px;
+}
+
+.footer-section ul li {
+  margin: 8px 0;
+}
+
+
+/* Titles */
+.footer-section h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+/* Links and Lists */
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section ul li {
+  margin: 8px 0;
+}
+
+.footer-section a {
+  color: #bbb;
+  text-decoration: none;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.footer-section a:hover {
+  color: #fff;
+  transform: translateX(5px);
+}
+
+.footer-section ul li:hover {
+  color: #fff;
+  transform: translateX(5px);
+}
+
+/* Contact Info */
+.footer-contact p {
+  margin: 8px 0;
+  color: #ccc;
+  font-size: 0.95rem;
+}
+
+.footer-contact i {
+  color: #fff;
+  margin-right: 8px;
+}
+
+/* Bottom Line */
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 40px;
+  padding-top: 20px;
+  width: 100%;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+.footer-bottom i.fa-heart {
+  color: #fff;
+  margin: 0 5px;
+  animation: pulse 1.8s infinite;
+}
+
+.footer-bottom span {
+  color: #fff;
+  font-weight: 600;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-section {
+    text-align: center;
+  }
+
+  .footer-left img {
+    margin: 0 auto 10px;
+  }
+}
+
+
+    </style>
+</head>
+
+<body>
+    
+<!-- Custom Cursor -->
+<div class="cursor-dot"></div>
+<div class="cursor-outline"></div>
+
+
+
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="logo" onclick="window.location.href='#'">
+            <img src="img/apzanix balak.png" alt="Apzanix Logo" class="light-logo" />
+            <img src="img/Artboard 1 copy.png" alt="Apzanix Dark Logo" class="dark-logo" />
+        </div>
+    </nav>
+
+    <!-- LET'S TALK BUTTON -->
+    <button class="lets-talk" onclick="window.location.href='#contact'">Let's Talk</button>
+
+    <!-- Hamburger -->
+    <div class="menu-toggle" id="menuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- Morphing Background -->
+    <div class="menu-bg" id="menuBg"></div>
+
+    <!-- Navigation Overlay -->
+    <nav class="nav-menu" id="navMenu">
+        <div class="nav-left">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#blog">Blogs</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="nav-right">
+            <h1>Apzanix</h1>
+            <p>Innovating IT Solutions for the Future</p>
+            <div class="contact-info">
+                <p><i class="fa-solid fa-phone"></i> +91 94371 83606</p>
+                <p><i class="fa-solid fa-envelope"></i> apzanix01.com</p>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section style="height:100vh; display:flex; align-items:center; justify-content:center;">
+            <h1>Scroll to See Navbar Change</h1>
+        </section>
+    </main>
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+    <!-- Logo & Tagline -->
+    <div class="footer-section footer-left">
+      <a href="#home" class="footer-logo">
+        <img src="img/footerlogo.png" alt="Apzanix Logo" />
+      </a>
+      <p>Apzanix is a forward-thinking IT company delivering cutting-edge digital solutions.<br>
+        We empower businesses through innovation, technology, and creativity.
+      </p>
+      <div class="socials">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+      </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#blog">Blogs</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Services -->
+    <div class="footer-section">
+      <h3>Our Services</h3>
+      <ul>
+        <li><a href="#">Web Development</a></li>
+        <li><a href="#">App Development</a></li>
+        <li><a href="#">Cloud Solutions</a></li>
+        <li><a href="#">UI/UX Design</a></li>
+        <li><a href="#">Digital Transformation</a></li>
+      </ul>
+    </div>
+
+    <!-- Projects -->
+    <div class="footer-section">
+      <h3>Projects</h3>
+      <ul>
+        <li><a href="#">RRR & CO</a></li>
+        <li><a href="#">Control Plus</a></li>
+        <li><a href="#">CREAR Design Studio</a></li>
+        <li><a href="#">Mishra Creations</a></li>
+        <li><a href="#">ZTC Design</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-section footer-contact">
+      <h3>Contact</h3>
+      <p><i class="fa-solid fa-phone"></i> +91 94371 83606</p>
+      <p><i class="fa-solid fa-envelope"></i> apzanix01.com</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Apzanix. All rights reserved. | Made with <i class="fa-solid fa-heart"></i> by <span>Apzanix</span></p>
+  </div>
+</footer>
+
+    <script>
+        const menuToggle = document.getElementById("menuToggle");
+        const menuBg = document.getElementById("menuBg");
+        const navMenu = document.getElementById("navMenu");
+        const navbar = document.getElementById("navbar");
+
+        // Open / Close Menu
+        menuToggle.addEventListener("click", () => {
+            const isActive = menuToggle.classList.toggle("active");
+            menuBg.classList.toggle("active", isActive);
+            navMenu.classList.toggle("show", isActive);
+            document.body.classList.toggle("no-scroll", isActive);
+            document.body.classList.toggle("menu-open", isActive);
+        });
+
+        // Close menu when a link is clicked
+        document.querySelectorAll(".nav-left ul li a").forEach(link => {
+            link.addEventListener("click", () => {
+                menuToggle.classList.remove("active");
+                menuBg.classList.remove("active");
+                navMenu.classList.remove("show");
+                document.body.classList.remove("no-scroll", "menu-open");
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener("scroll", () => {
+            const scrolled = window.scrollY > 50;
+            navbar.classList.toggle("scrolled", scrolled);
+        });
+// CURSOR
+ const dot = document.querySelector(".cursor-dot");
+  const outline = document.querySelector(".cursor-outline");
+
+  let mouseX = 0, mouseY = 0;
+  let outlineX = 0, outlineY = 0;
+
+  document.addEventListener("mousemove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+    // Move the small dot instantly
+    dot.style.left = mouseX + "px";
+    dot.style.top = mouseY + "px";
+  });
+
+  function animate() {
+    // Smooth trailing for the circle
+    outlineX += (mouseX - outlineX) * 0.15;
+    outlineY += (mouseY - outlineY) * 0.15;
+
+    outline.style.left = outlineX + "px";
+    outline.style.top = outlineY + "px";
+
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  // Hover grow effect
+  document.querySelectorAll("a, button").forEach((el) => {
+    el.addEventListener("mouseenter", () => {
+      dot.classList.add("active");
+      outline.classList.add("active");
+    });
+    el.addEventListener("mouseleave", () => {
+      dot.classList.remove("active");
+      outline.classList.remove("active");
+    });
+  });
+
+
+
+
+    </script>
+</body>
+
+</html>
